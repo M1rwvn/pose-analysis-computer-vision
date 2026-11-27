@@ -1,37 +1,37 @@
-# Pose Correction System for Gym Exercises
+# Pose Correction for Gym Exercises
 
-An AI-powered system that uses computer vision to detect and correct human posture during common gym exercises.
+A Streamlit app that watches you through the webcam, tracks body landmarks with MediaPipe, and gives live feedback on exercise form.
 
-## Features
-- Real-time human pose estimation using MediaPipe
-- Exercise-specific posture analysis
-- Visual feedback for form correction
-- Support for multiple exercises (squats, bicep curls, and more)
+## The problem
 
-## Installation
-1. Clone this repository
-2. Install the required dependencies:
+Bad form in squats, curls and push-ups causes injuries, and most people train without a coach. This app measures joint angles from the camera feed and tells you what to fix.
+
+## What it does
+
+- Real-time pose estimation (MediaPipe) on the webcam stream.
+- Form analysis for four exercises: Squat, Bicep Curl, Push-up, Lunge (`utils/exercise_analysis.py`).
+- Visual and text feedback (`utils/feedback_system.py`), plus simple workout tracking and user profiles.
+
+## Quick start
+
+Needs Python 3.9-3.11 and a webcam.
+
 ```bash
+git clone https://github.com/M1rwvn/pose-analysis-computer-vision
+cd pose-analysis-computer-vision
 pip install -r requirements.txt
-```
-
-## Usage
-Run the main application:
-```bash
 streamlit run app.py
 ```
 
-## Supported Exercises
-- Squats
-- Bicep Curls
-- Lat Pulldowns (coming soon)
+## Status and limits
 
-## Project Structure
-- `app.py`: Main application file
-- `utils/`: Helper functions and modules
-  - `pose_estimation.py`: Pose detection and analysis
-  - `exercise_analysis.py`: Exercise-specific form analysis
-  - `feedback_system.py`: Feedback generation
+- Angle thresholds are hand-set. They were not validated against a coach or a labelled dataset, so there is no accuracy figure to report.
+- No tests and no screenshots yet. A short demo GIF would be the best next addition.
+- `requirements.txt` pins `pygame` and `python-dotenv`, which are not imported by the app.
+- Earlier README text listed Lat Pulldowns as "coming soon"; they are not in the code and were removed from the list.
+
+See also [ifit-pose-analysis-ai](https://github.com/M1rwvn/ifit-pose-analysis-ai), a related fitness project.
 
 ## License
-MIT License 
+
+MIT, see `LICENSE`.
