@@ -35,3 +35,15 @@ See also [ifit-pose-analysis-ai](https://github.com/M1rwvn/ifit-pose-analysis-ai
 ## License
 
 MIT, see `LICENSE`.
+
+## Screenshots
+
+The Streamlit app as it starts (exercise selector, camera controls, feedback history). Live analysis needs a webcam, which the capture environment does not have:
+
+![The app's start screen](docs/screenshots/streamlit-ui.png)
+
+A real run of the repo's own `PoseDetector` (`utils/pose_estimation.py`) on MediaPipe's public sample photo - it detects all 33 pose landmarks and draws the skeleton:
+
+![Pose landmarks detected by the repo's PoseDetector on the MediaPipe sample photo](docs/screenshots/pose-detection-sample.png)
+
+Input photo credit: MediaPipe pose sample image (Google, mediapipe-assets/pose.jpg).
